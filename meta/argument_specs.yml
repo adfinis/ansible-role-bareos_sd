@@ -76,29 +76,6 @@ argument_specs:
         default: false
         description: "Install debug packages. This requires the debug repositories to be enabled."
 
-      bareos_sd_s3_use_versitygw:
-        type: "bool"
-        default: false
-        description: |-
-          For object storage implementations that don't support S3 (For example Azure Blob Storage),
-          VersityGW will be installed to proxy the S3 requests from s3cmd to the storage backend.
-
-          Needs to be enabled per backend in `bareos_sd_s3_backends` with the bool `use_versitygw`.
-
-      bareos_sd_s3_versitygw_version:
-        type: "str"
-        default: "1.10.0"
-        description: "VersityGW version. Only used when VersityGW is enabled with `bareos_sd_s3_use_versitygw`."
-      bareos_sd_s3_versitygw_arch:
-        type: "str"
-        default: "amd64"
-        description: "VersityGW architecture. Only used when VersityGW is enabled with `bareos_sd_s3_use_versitygw`."
-      bareos_sd_s3_versitygw_download_url:
-        type: "str"
-        description: "VersityGW download URL. Only used when VersityGW is enabled with `bareos_sd_s3_use_versitygw`."
-        default: >-
-          https://github.com/versity/versitygw/releases/download/v{{ bareos_sd_s3_versitygw_version }}/versitygw_{{ bareos_sd_s3_versitygw_version }}_linux_{{ bareos_sd_s3_versitygw_arch }}
-
       bareos_sd_s3_backends:
         default: []
         type: "list"
@@ -128,7 +105,7 @@ argument_specs:
             type: "int"
             required: false
             description: >-
-              If S3 backend uses a custom port, or when used with VersityGW (VGW_PORT).
+              If S3 backend uses a custom port.
           https_enabled:
             type: "bool"
             default: false
@@ -142,20 +119,6 @@ argument_specs:
             required: true
             description: >-
               s3cmd host_bucket address. If a custom port is used, it can be appended with the parameter `port`.
-          use_versitygw:
-            type: "bool"
-            default: false
-            description: >-
-              For object storage backends that don't support native S3 and need VersityGW to proxy S3 requests.
-              Will deploy a versitygw@ systemd service listening on a local port that then can be used by s3cmd.
-          azure_account_name:
-            type: "str"
-            description: >-
-              Azure Account Name. Used with VersityGW.
-          azure_access_key:
-            type: "str"
-            description: >-
-              Azure Access Key. Used with VersityGW.
           device_settings:
             type: "dict"
             description: >-

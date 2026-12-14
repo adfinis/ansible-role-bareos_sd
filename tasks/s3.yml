@@ -15,13 +15,6 @@
     mode: "0644"
   loop: "{{ bareos_sd_s3_backends }}"
 
-- name: s3 | Import S3 VersityGW tasks
-  ansible.builtin.import_tasks:
-    file: s3_versitygw.yml
-  when:
-    - bareos_sd_s3_use_versitygw is defined
-    - bareos_sd_s3_use_versitygw
-
 # dynamically generate a device for each S3 backend, so they don't need to be defined manually
 - name: s3 | Pre-process Bareos S3 devices list
   ansible.builtin.set_fact:

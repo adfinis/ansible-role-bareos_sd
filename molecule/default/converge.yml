@@ -70,7 +70,6 @@
           description: >-
             Molecule Autoscaler
 
-      bareos_sd_s3_use_versitygw: true
       bareos_sd_s3_backends:
         - name: molecule_s3
           bucket: molecule_s3_bucket
@@ -87,17 +86,6 @@
             chunksize: 262146024
             device_program: s3cmd-wrapper.sh
 
-        - name: molecule_s3_azure
-          bucket: molecule_s3_azure_bucket
-          access_key: ThisIsAnAccessKeyString
-          secret_key: ThisIsASecretKeyString
-          host_base: 127.0.0.1
-          host_bucket: 127.0.0.1
-          port: 7002
-          use_versitygw: true
-          azure_account_name: molecule_azure
-          azure_access_key: ThisIsAnAzureAccessKey
-
         - name: molecule_s3_disabled
           enabled: false
           bucket: molecule_s3_disabled_bucket
@@ -105,3 +93,4 @@
           secret_key: ThisIsASecretKeyString
           host_base: s3.amazonaws.com
           host_bucket: "%(bucket)s.s3.amazonaws.com"
+          port: 7002
