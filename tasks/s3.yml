@@ -43,7 +43,7 @@
       iothreads={{ (item.device_settings | default({})).iothreads | default('4') }}"
                          ",ioslots={{ (item.device_settings | default({})).ioslots | default('2') }}"
                          ",chunksize={{ (item.device_settings | default({})).chunksize | default('262144000') }}"
-                         ",program={{ (item.device_settings | default({})).program | default('s3cmd-wrapper.sh') }}"
+                         ",program={{ (item.device_settings | default({})).device_program | default('s3cmd-wrapper.sh') }}"
                          ",s3cfg=/etc/bareos/s3cfg-{{ item.name }}"
                          ",bucket={{ item.bucket }}
 
