@@ -96,16 +96,11 @@ argument_specs:
           access_key:
             type: "str"
             required: true
-            description: "s3cmd access_key "
+            description: "s3cmd access_key"
           secret_key:
             type: "str"
             required: true
-            description: "s3cmd secret_key "
-          port:
-            type: "int"
-            required: false
-            description: >-
-              If S3 backend uses a custom port.
+            description: "s3cmd secret_key"
           https_enabled:
             type: "bool"
             default: false
@@ -113,12 +108,12 @@ argument_specs:
             type: "str"
             required: true
             description: >-
-              s3cmd host_base address. If a custom port is used, it can be appended with the parameter `port`.
+              s3cmd host_base address.
           host_bucket:
             type: "str"
-            required: true
             description: >-
-              s3cmd host_bucket address. If a custom port is used, it can be appended with the parameter `port`.
+              s3cmd host_bucket address.
+            default: "'%(bucket)' ~ item.host_base"
           device_settings:
             type: "dict"
             description: >-
