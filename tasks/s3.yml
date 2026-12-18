@@ -14,6 +14,8 @@
     group: bareos
     mode: "0644"
   loop: "{{ bareos_sd_s3_backends }}"
+  loop_control:
+    label: "{{ item.name }}"
 
 # dynamically generate a device for each S3 backend, so they don't need to be defined manually
 - name: s3 | Pre-process Bareos S3 devices list
@@ -37,6 +39,8 @@
         ]
       }}
   loop: "{{ bareos_sd_s3_backends }}"
+  loop_control:
+    label: "{{ item.name }}"
   vars:
     # based on https://github.com/bareos/bareos/discussions/2063
     _opts: |-
@@ -56,6 +60,8 @@
     mode: "0640"
     backup: "{{ bareos_sd_backup_configurations }}"
   loop: "{{ _processed_s3_backends }}"
+  loop_control:
+    label: "{{ item.name }}"
   notify:
     - Check configuration
     - Restart bareos-sd
