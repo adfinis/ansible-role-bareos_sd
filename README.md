@@ -68,24 +68,19 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
           secret_key: ThisIsASecretKeyString
           https_enabled: true
           host_base: s3.amazonaws.com
-          host_bucket: "%(bucket)s.s3.amazonaws.com"
-          bucket: molecule_bucket
+          host_bucket: "custom.s3.amazonaws.com"
           device_settings:
             iothreads: 5
             ioslots: 3
             chunksize: 262146024
             device_program: s3cmd-wrapper.sh
 
-        - name: molecule_s3_azure
-          bucket: molecule_s3_azure_bucket
+        - name: molecule_s3_disabled
+          enabled: true
+          bucket: molecule_s3_disabled_bucket
           access_key: ThisIsAnAccessKeyString
           secret_key: ThisIsASecretKeyString
-          host_base: 127.0.0.1
-          host_bucket: 127.0.0.1
-          port: 7002
-          use_versitygw: true
-          azure_account_name: molecule_azure_account
-          azure_access_key: ThisIsAnAzureAccessKey
+          host_base: s3.amazonaws.com
 ```
 
 The machine needs to be prepared. In CI this is done using [`molecule/default/prepare.yml`](https://github.com/adfinis/ansible-role-bareos_sd/blob/master/molecule/default/prepare.yml):
