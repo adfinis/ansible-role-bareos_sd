@@ -12,7 +12,7 @@
     dest: "/etc/bareos/s3cfg-{{ item.name }}"
     owner: bareos
     group: bareos
-    mode: "0644"
+    mode: "0600"
   loop: "{{ bareos_sd_s3_backends }}"
   loop_control:
     label: "{{ item.name }}"
