@@ -33,7 +33,7 @@
         that:
           - _s3cfg_config_dump.rc == 0
           - _s3cfg_config_dump.stderr | length == 0
-          - 'ERROR' not in _s3cfg_config_dump.stdout
-      fail_msg: >-
-        s3cmd config validation failed: {{ _s3cfg_config_dump.stderr | default('Unknown error', true) }}
-      success_msg: s3cmd configuration is valid
+          - '"ERROR" not in _s3cfg_config_dump.stdout'
+        fail_msg: >-
+          s3cmd config validation failed: {{ _s3cfg_config_dump.stderr | default('Unknown error', true) }}
+        success_msg: s3cmd configuration is valid
