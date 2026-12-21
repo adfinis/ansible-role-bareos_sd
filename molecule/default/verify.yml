@@ -5,6 +5,9 @@
   gather_facts: false
 
   tasks:
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
     - name: Check if port 9103 is listening
       ansible.builtin.wait_for:
         port: 9103
@@ -12,7 +15,25 @@
     - name: Test configuration for warnings
       ansible.builtin.command:
         cmd: bareos-sd --test-config
+      become: true
       become_user: bareos
       register: bareos_sd_test_config
       failed_when:
         - bareos_sd_test_config.stdout_lines is search("There are configuration warnings")
+
+    - name: s3 | Dump s3cmd config
+      ansible.builtin.command:
+        cmd: s3cmd -c /etc/bareos/s3cfg-molecule_s3 --dump-config
+      become: true
+      become_user: bareos
+      register: _s3cfg_config_dump
+
+    - name: s3 | Validate s3cmd config dump
+      ansible.builtin.assert:
+        that:
+          - _s3cfg_config_dump.rc == 0
+          - _s3cfg_config_dump.stderr | length == 0
+          - '"ERROR" not in _s3cfg_config_dump.stdout'
+        fail_msg: >-
+          s3cmd config validation failed: {{ _s3cfg_config_dump.stderr | default('Unknown error', true) }}
+        success_msg: s3cmd configuration is valid
