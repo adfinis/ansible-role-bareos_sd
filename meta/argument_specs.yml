@@ -113,7 +113,7 @@ argument_specs:
             type: "str"
             description: >-
               s3cmd host_bucket address.
-            default: "'%(bucket)' ~ item.host_base"
+            default: "'%(bucket)s.' ~ item.host_base"
           device_settings:
             type: "dict"
             description: >-
