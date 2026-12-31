@@ -3,6 +3,6 @@
 access_key = {{ item.access_key }}
 secret_key = {{ item.secret_key }}
 host_base = {{ item.host_base }}
-host_bucket = {{ item.host_bucket | default('%(bucket)' ~ item.host_base) }}
+host_bucket = {{ item.host_bucket | default('%(bucket)s.' ~ item.host_base) }}
 use_https = {{ item.https_enabled | default(false) | ternary('True', 'False') }}
 bucket = {{ item.bucket }}
